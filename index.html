@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
 <title>Mohamed Gebril | Graphic Designer</title>
 <meta name="description" content="Mohamed Gebril. Graphic Designer | Brand Identity | AI Visual">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,7 +238,26 @@ h2 em,.tag{display:inline-block;animation:sway 5s ease-in-out infinite}
 html[dir=rtl] .scene{inset-inline-start:auto;left:6%}html[dir=ltr] .scene{left:auto;right:6%}
 .spin svg{width:100%;height:100%}
 .spin .rt{position:absolute;inset:0;animation:spin 14s linear infinite}.spin .rt i{position:absolute;left:50%;top:50%;font:700 12px 'Space Grotesk';font-style:normal;color:#f4f1ec;width:14px;margin-left:-7px;height:50px;margin-top:-50px;transform-origin:7px 50px;text-align:center}
-.spin{bottom:5%!important;inset-inline-start:auto!important;inset-inline-end:auto!important;right:3vw!important;left:auto!important}.st b{direction:ltr}</style>
+.spin{bottom:5%!important;inset-inline-start:auto!important;inset-inline-end:auto!important;right:3vw!important;left:auto!important}.st b{direction:ltr}
+/* ===== mobile + forced-dark fixes ===== */
+:root{color-scheme:dark}
+.wv{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='60' viewBox='0 0 400 60'%3E%3Cpath d='M-2 30 L0 30 Q50 0 100 30 T200 30 T300 30 T400 30 L402 30 V61 H-2Z' fill='%23ff6b35'/%3E%3C/svg%3E") repeat-x 0 0/400px 60px!important;width:100%;overflow:hidden}
+.mq,.mq.big{max-width:100vw}
+@media(max-width:700px){
+header{padding:10px 3vw;gap:6px;flex-wrap:nowrap}
+.brand{font-size:15px;line-height:1.15;flex:0 1 auto;min-width:0}
+.hr{gap:6px;flex:0 0 auto}
+.ic{width:38px;height:38px}
+.btn{padding:9px 14px;font-size:14px}
+.wv{height:36px;background-size:240px 36px!important}
+.mq,.mq.big{transform:none!important;margin:0!important;width:100%;left:0;right:0}
+.mq{padding:12px 0}
+.mq div{font-size:17px}
+.mq.big{padding:16px 0}
+.mq.big div{font-size:clamp(30px,9vw,60px);-webkit-text-stroke:1.2px #ffffff70}
+footer{padding:24px 4vw}
+}
+</style>
 </head>
 <body class="lock"><div id="prog"></div><div id="glow"></div><canvas id="fx"></canvas><div id="pen"><svg width="44" height="44" viewBox="0 0 44 44"><g transform="rotate(-38 22 3)"><path d="M22 3 L33 25 Q34 32 28 36 L16 36 Q10 32 11 25 Z" fill="#FF6B35" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="21" r="3" fill="#141414"/><path d="M22 3 V18" stroke="#141414" stroke-width="2"/><rect x="14" y="36" width="16" height="6" rx="2" fill="#fff"/></g></svg></div>
 <div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
@@ -491,7 +512,14 @@ function drop(){if(!SOUND||!AC)return;const t=AC.currentTime,v=.8+Math.random()*
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.start(t);o.stop(t+.35);
  const o2=AC.createOscillator(),g2=AC.createGain();o2.type='sine';o2.frequency.setValueAtTime(900*v,t+.05);o2.frequency.exponentialRampToValueAtTime(2600*v,t+.14);o2.connect(g2);g2.connect(AC.destination);
  g2.gain.setValueAtTime(0,t+.05);g2.gain.linearRampToValueAtTime(.08,t+.06);g2.gain.exponentialRampToValueAtTime(.001,t+.28);o2.start(t+.05);o2.stop(t+.3);}
-$('#snd').onclick=e=>{e.stopPropagation();SOUND=!SOUND;if(SOUND&&!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state==='suspended')AC.resume();$('#snd').classList.toggle('live',SOUND);if(SOUND)drop()};
+$('#snd').onclick=e=>{e.stopPropagation();SOUND=!SOUND;tapAuto=true;if(SOUND)unlockAudio();if(AC&&AC.state==='suspended')AC.resume();$('#snd').classList.toggle('live',SOUND);if(SOUND)drop()};
+// touch / phone: unlock audio and play the same drop + ripple on tap
+let tapAuto=false;
+function unlockAudio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const b=AC.createBuffer(1,1,22050),n=AC.createBufferSource();n.buffer=b;n.connect(AC.destination);n.start(0)}catch(_){}}
+addEventListener('pointerdown',e=>{if(fine)return;if(e.target.closest&&e.target.closest('#snd'))return;
+ if(!tapAuto){tapAuto=true;if(!SOUND){SOUND=true;$('#snd').classList.add('live')}}
+ unlockAudio();ripple(e.clientX,e.clientY,true);splash(e.clientX,e.clientY);drop()},{passive:true});
+addEventListener('touchstart',()=>{if(AC&&AC.state!=='running')AC.resume()},{passive:true});
 // modal stagger + 2nd marquee
 new MutationObserver(()=>document.querySelectorAll('.mas figure').forEach((f,i)=>f.style.animationDelay=Math.min(i,14)*60+'ms')).observe($('#mb'),{childList:true});
 $('#mq2').innerHTML=Array(2).fill('<span>Mohamed Gebril</span><b>✦</b><span>Design</span><b>✦</b><span>Brand</span><b>✦</b><span>Create</span><b>✦</b>').join('');
