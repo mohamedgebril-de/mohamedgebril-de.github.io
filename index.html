@@ -384,9 +384,34 @@ $('#mx').onclick=()=>$('#menu').classList.remove('on');
 $('#menu').onclick=e=>{if(e.target.tagName==='A')$('#menu').classList.remove('on')};
 $('#lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
 $('#mq').innerHTML=Array(2).fill('<span>Brand Identity</span><b>✦</b><span>Logo Design</span><b>✦</b><span>Social Media</span><b>✦</b><span>Event Design</span><b>✦</b><span>Vehicle Wrap</span><b>✦</b><span>AI Visual</span><b>✦</b>').join('');
-$('#cf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
- const m=`Hello Mohamed,\nName: ${f.get('n')}\nEmail: ${f.get('e')}\nWhatsApp: ${f.get('w')}\nProject: ${f.get('t')}\nIdea: ${f.get('i')}\nBudget: ${f.get('b')}\nDeadline: ${f.get('d')}\nReference: ${f.get('r')}`;
- window.open('https://wa.me/201024062415?text='+encodeURIComponent(m),'_blank')};
+(function(){
+const cf=document.getElementById('cf');if(!cf)return;
+cf.setAttribute('novalidate','');
+const box=document.createElement('div');box.id='cfmsg';box.setAttribute('role','status');
+box.style.cssText='grid-column:1/-1;margin-top:14px;padding:16px;border-radius:14px;border:1.5px solid #FF6B35;background:#141414;color:#fff;display:none;line-height:1.7;font-size:15px';
+cf.appendChild(box);
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+cf.addEventListener('submit',function(e){
+ e.preventDefault();
+ const f=new FormData(cf);const g=k=>(f.get(k)||'').toString().trim();
+ const ar=document.documentElement.lang==='ar'||document.documentElement.dir==='rtl';
+ const miss=[];if(!g('n'))miss.push('n');if(!g('i'))miss.push('i');
+ cf.querySelectorAll('[name]').forEach(x=>x.style.outline='');
+ if(miss.length){miss.forEach(k=>cf.querySelector('[name='+k+']').style.outline='2px solid #ff3b3b');
+  box.style.display='block';box.style.borderColor='#ff3b3b';
+  box.innerHTML=ar?'اكتب الاسم وفكرتك الأول وبعدين ابعت الطلب.':'Please fill in your name and your idea first.';
+  cf.querySelector('[name='+miss[0]+']').focus();return;}
+ const m='Hello Mohamed,\nName: '+g('n')+'\nEmail: '+g('e')+'\nWhatsApp: '+g('w')+'\nProject: '+g('t')+'\nIdea: '+g('i')+'\nBudget: '+g('b')+'\nDeadline: '+g('d')+'\nReference: '+g('r');
+ const url='https://wa.me/201024062415?text='+encodeURIComponent(m);
+ let w=null;try{w=window.open(url,'_blank')}catch(x){}
+ box.style.display='block';box.style.borderColor='#FF6B35';
+ box.innerHTML=(ar?'تمام! بنفتحلك واتساب برسالة جاهزة. لو ماتفتحش دوس هنا:':'Done! Opening WhatsApp with your message ready. If nothing opened, tap here:')+
+  ' <a id="cfwa" href="'+url+'" target="_blank" rel="noopener" style="color:#FF6B35;font-weight:800">'+(ar?'افتح واتساب':'Open WhatsApp')+'</a>'+
+  '<pre style="white-space:pre-wrap;margin:10px 0 0;font:inherit;opacity:.7;direction:ltr;text-align:left">'+esc(m)+'</pre>';
+ if(!w){setTimeout(()=>{location.href=url},600)}
+});
+})();
+
 // intro
 'MOHAMED GEBRIL'.split('').forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch===' '?'\u00a0':ch;s.style.animationDelay=(.4+i*.06)+'s';$('#nm').appendChild(s)});
 setTimeout(()=>{$('#intro').classList.add('out');document.body.classList.remove('lock')},2700);
