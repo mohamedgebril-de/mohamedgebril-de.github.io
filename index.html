@@ -258,6 +258,10 @@ header{padding:10px 3vw;gap:6px;flex-wrap:nowrap}
 .mq.big div{font-size:clamp(30px,9vw,60px);-webkit-text-stroke:1.2px #ffffff70}
 footer{padding:24px 4vw}
 }
+
+/* aligned hero transitions */
+.wv{height:60px;margin:0!important;width:100%;overflow:hidden;transform:none!important;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='60' viewBox='0 0 400 60'%3E%3Cpath d='M-2 30 L0 30 Q50 0 100 30 T200 30 T300 30 T400 30 L402 30 V61 H-2Z' fill='%23ff6b35'/%3E%3C/svg%3E") repeat-x 0 0/400px 60px}
+.mq{transform:none!important;margin:0!important;width:100%;max-width:100vw;left:auto;right:auto;box-sizing:border-box}
 </style>
 </head>
 <body class="lock"><div id="prog"></div><div id="glow"></div><canvas id="fx"></canvas><div id="pen"><svg width="44" height="44" viewBox="0 0 44 44"><g transform="rotate(-38 22 3)"><path d="M22 3 L33 25 Q34 32 28 36 L16 36 Q10 32 11 25 Z" fill="#FF6B35" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="21" r="3" fill="#141414"/><path d="M22 3 V18" stroke="#141414" stroke-width="2"/><rect x="14" y="36" width="16" height="6" rx="2" fill="#fff"/></g></svg></div>
@@ -307,7 +311,7 @@ footer{padding:24px 4vw}
 <section class="stats"><div class="st rv"><b data-n="14">0</b><span class="ar">مشروع</span><span class="en">Projects</span></div><div class="st rv"><b data-n="150" data-p="+">0</b><span class="ar">تصميم</span><span class="en">Designs</span></div><div class="st rv"><b data-n="5">0</b><span class="ar">أقسام شغل</span><span class="en">Work areas</span></div></section>
 
 <section id="work">
- <h2 class="rv"><span class="ar">أ<em>عمالي</em></span><span class="en">My <em>Work</em></span></h2>
+ <h2 class="rv"><span class="ar"><em>أعمالي</em></span><span class="en">My <em>Work</em></span></h2>
  <p class="lead ar">اختار قسم وافتح أي مشروع تشوفه بالتفصيل.</p><p class="lead en">Pick a category and open any project for the full detail.</p>
  <div class="filters" id="filters"></div>
  <div class="grid" id="grid"></div>
@@ -378,7 +382,6 @@ function renderG(){
  const list=D.filter(p=>cat==='all'||p.cats.includes(cat));
  $('#grid').innerHTML=list.map(p=>`<div class="card rv in" data-id="${p.id}">
   <div class="im"><img loading="lazy" src="thumb/${p.cover}.jpg" alt="${p.en}"></div>
-  ${p.concept?`<span class="badge">${L('مشروع تخيلي','Concept project')}</span>`:''}
   <span class="cnt">${p.imgs.length+(p.video?p.video.length:0)}</span>
   <div class="tx"><h3>${L(p.ar,p.en)}</h3><p>${L(p.sub_ar,p.sub_en)}</p></div></div>`).join('');
 }
@@ -389,7 +392,6 @@ function open(p){
  cur=p.imgs;
  const vids=(p.video||[]).map(v=>`<figure style="cursor:default"><video src="vid/${v}.mp4" poster="thumb/v${v}.jpg" controls muted playsinline preload="none"></video></figure>`).join('');
  $('#mb').innerHTML=`<h2>${L(p.ar,p.en)}</h2><p class="pd">${L(p.desc_ar,p.desc_en)}</p>
- ${p.concept?`<span class="note">${L('مشروع تخيلي (Concept)','Concept project, not a real client')}</span>`:''}
  <div class="mas">${vids}${p.imgs.map((i,n)=>`<figure data-n="${n}"><img loading="lazy" src="thumb/${i}.jpg" alt=""></figure>`).join('')}</div>`;
  $('#modal').classList.add('on');$('#modal').scrollTop=0;document.body.classList.add('lock');
 }
