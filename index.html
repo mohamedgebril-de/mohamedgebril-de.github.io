@@ -32,7 +32,7 @@ html[lang=en] div.en,html[lang=en] p.en{display:block}
 @keyframes pop{to{opacity:1;transform:none}}@keyframes up{to{opacity:1;transform:none}}@keyframes load{to{width:100%}}
 /* header */
 header{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:linear-gradient(#141414ee,#14141400);backdrop-filter:blur(6px)}
-.brand{font-family:'Space Grotesk';font-weight:700;font-size:18px;direction:ltr}
+.brand{font-family:'Space Grotesk','Cairo',sans-serif;font-weight:700;font-size:18px}
 .brand b{color:var(--o)}
 .hr{display:flex;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:50px;background:var(--o);color:#141414;font-weight:800;border:0;cursor:pointer;font-size:15px;font-family:inherit;transition:.25s}
@@ -54,7 +54,7 @@ header{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:c
 .tag{color:var(--o);font-weight:800;letter-spacing:.08em;font-size:15px;margin-bottom:14px;font-family:'Space Grotesk'}
 h1{font-size:clamp(46px,10vw,132px);line-height:1.02;font-weight:900;font-family:'Space Grotesk','Cairo';direction:ltr;text-align:start}
 h1 em{font-style:normal;color:var(--o)}
-html[dir=rtl] h1{text-align:right}
+html[dir=rtl] h1{text-align:right;direction:rtl}h1 .ar{font-family:'Cairo','Space Grotesk',sans-serif}
 .sub{margin-top:22px;max-width:620px;color:var(--m);font-size:clamp(16px,2.2vw,21px);line-height:1.8}
 .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .float{position:absolute;width:74px;height:74px;border-radius:20px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:30px;animation:fl 6s ease-in-out infinite;box-shadow:0 14px 40px #0008}
@@ -272,7 +272,7 @@ footer{padding:24px 4vw}
 <div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
 
 <header>
- <a href="#top" class="brand">Mohamed <b>Gebril</b></a>
+ <a href="#top" class="brand"><span class="en">Mohamed <b>Gebril</b></span><span class="ar">محمد <b>جبريل</b></span></a>
  <div class="hr">
   <a href="#contact" class="btn"><span class="ar">نتكلم؟</span><span class="en">Let's talk</span></a>
   <button class="ic" id="snd" aria-label="sound" title="Sound"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></g><g class="off"><path d="M22 9l-6 6M16 9l6 6"/></g></svg></button>
@@ -302,7 +302,7 @@ footer{padding:24px 4vw}
  </div>
  <a href="#contact" class="spin" aria-label="contact"><div class="rt" id="rt"></div><b>↗</b></a>
  <div class="tag">Graphic Designer | <span id="tw">Brand Identity</span><i class="cur"></i></div>
- <h1>Mohamed<br><em>Gebril</em></h1>
+ <h1><span class="en">Mohamed<br><em>Gebril</em></span><span class="ar">محمد<br><em>جبريل</em></span></h1>
  <p class="sub ar">مصمم جرافيك متخصص في الهويات البصرية. بحوّل الفكرة لبراند يتشاف.</p>
  <p class="sub en">A graphic designer who builds brand identities. I turn an idea into a brand people notice.</p>
  <div class="cta">
@@ -369,7 +369,7 @@ footer{padding:24px 4vw}
 </main>
 <div class="wv w2"></div>
 <div class="mq big"><div id="mq2"></div></div>
-<footer>© Mohamed Gebril</footer>
+<footer>© <span class="en">Mohamed Gebril</span><span class="ar">محمد جبريل</span></footer>
 
 <div id="modal"><button class="ic x" id="modx">✕</button><div id="mb"></div></div>
 <div id="lb"><button class="c">✕</button><button class="p">‹</button><button class="n">›</button><img alt=""></div>
@@ -380,7 +380,7 @@ const CATS=[['all','الكل','All'],['brand','هويات بصرية','Brand Ide
 const $=s=>document.querySelector(s);
 let lang='en',cat='all';
 const L=(a,e)=>lang==='ar'?a:e;
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';$('#lang').textContent=l==='ar'?'EN':'ع';renderF();renderG();}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';$('#lang').textContent=l==='ar'?'EN':'ع';renderF();renderG();renderMq2();}
 const SUBS=[['lambo','لامبورجيني','Lamborghini'],['dodge','دودج','Dodge'],['raf','راف','RAF']];
 let sub='';const TH={'1-rafv1':'3-rafv1','2-rafv2':'4-rafv2'};
 const carSubs=()=>SUBS.filter(x=>D.some(p=>p.sub===x[0]));
@@ -464,7 +464,7 @@ const _rt=document.getElementById('rt');if(_rt){const s="LET'S CREATE ✦ LET'S 
 // ===== v2 motion =====
 const hero=$('.hero'),h1=$('h1');
 h1.querySelectorAll('em,:scope').forEach(()=>{});
-function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;f.appendChild(s)});n.replaceWith(f)}else if(n.nodeName==='EM')split(n)})}
+function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;f.appendChild(s)});n.replaceWith(f)}else split(n)})}
 split(h1);h1.querySelectorAll('.ch').forEach((c,i)=>c.style.transitionDelay=(i*55)+'ms');
 const startHero=()=>{h1.classList.add('go');hero.classList.add('go')};
 setTimeout(startHero,2800);
@@ -541,7 +541,9 @@ addEventListener('pointerdown',e=>{if(fine)return;if(e.target.closest&&e.target.
 addEventListener('touchstart',()=>{if(AC&&AC.state!=='running')AC.resume()},{passive:true});
 // modal stagger + 2nd marquee
 new MutationObserver(()=>document.querySelectorAll('.mas figure').forEach((f,i)=>f.style.animationDelay=Math.min(i,14)*60+'ms')).observe($('#mb'),{childList:true});
-$('#mq2').innerHTML=Array(2).fill('<span>Mohamed Gebril</span><b>✦</b><span>Design</span><b>✦</b><span>Brand</span><b>✦</b><span>Create</span><b>✦</b>').join('');
+function renderMq2(){$('#mq2').innerHTML=Array(2).fill('<span>'+L('محمد جبريل','Mohamed Gebril')+'</span><b>✦</b><span>Design</span><b>✦</b><span>Brand</span><b>✦</b><span>Create</span><b>✦</b>').join('')}
+renderMq2();
 </script>
 </body>
 </html>
+
