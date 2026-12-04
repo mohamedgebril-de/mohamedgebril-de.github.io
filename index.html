@@ -384,12 +384,10 @@ const carSubs=()=>SUBS.filter(x=>D.some(p=>p.sub===x[0]));
 function renderF(){$('#filters').innerHTML=CATS.map(c=>`<button class="${c[0]===cat?'on':''}" data-c="${c[0]}">${L(c[1],c[2])}</button>`).join('');
  let sf=document.getElementById('subf');
  if(!sf){sf=document.createElement('div');sf.id='subf';sf.className='filters subf';$('#filters').after(sf)}
- if(cat==='cars'){const ts=carSubs();if(!ts.some(x=>x[0]===sub))sub=ts[0]?ts[0][0]:'';
-  sf.style.display='flex';sf.innerHTML=ts.map(x=>`<button class="${x[0]===sub?'on':''}" data-s="${x[0]}">${L(x[1],x[2])}</button>`).join('')}
- else{sf.style.display='none';sf.innerHTML=''}}
+ sf.style.display='none';sf.innerHTML=''}
 function renderG(){
  let list;let extra='';
- if(cat==='cars')list=D.filter(p=>p.sub===sub);
+ if(cat==='cars')list=D.filter(p=>p.cats.includes('cars'));
  else if(cat==='all'){list=D.filter(p=>!p.sub);
   const cp=D.filter(p=>p.sub);
   if(cp.length)extra=`<div class="card rv in" data-cars="1"><div class="im"><img loading="lazy" src="thumb/${cp[0].cover}.jpg" alt="Vehicle Graphics"></div><span class="cnt">${cp.reduce((a,p)=>a+p.imgs.length,0)}</span><div class="tx"><h3>${L('جرافيك وتصميم السيارات','Vehicle Graphics')}</h3><p>${carSubs().map(x=>L(x[1],x[2])).join(' · ')}</p></div></div>`}
