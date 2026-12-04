@@ -549,7 +549,7 @@ function setForm(){const P={n:['الاسم','Name'],e:['الإيميل','Email']
  const O=['شعار / هوية بصرية','سوشيال ميديا','فعاليات / طباعة','تغطية سيارات','أخرى'];
  document.querySelectorAll('#cf select option').forEach((o,i)=>o.textContent=L(O[i],o.value))}
 function renderMq(){$('#mq').innerHTML=Array(2).fill(L(['هويات بصرية','تصميم شعارات','سوشيال ميديا','تصميم فعاليات','تغطية سيارات','فيجوال بالذكاء الاصطناعي'],['Brand Identity','Logo Design','Social Media','Event Design','Vehicle Wrap','AI Visual']).map(x=>'<span>'+x+'</span><b>✦</b>').join('')).join('')}
-function renderRt(){const r=document.getElementById('rt');if(!r)return;r.innerHTML='';const s=L("لنبدع ✦ لنبدع ✦ لنبدع ✦ ","LET'S CREATE ✦ LET'S CREATE ✦ ");[...s].forEach((c,i)=>{const e=document.createElement('i');e.textContent=c;e.style.transform='rotate('+(i*360/s.length)+'deg)';r.appendChild(e)})}
+function renderRt(){const r=document.getElementById('rt');if(!r)return;r.innerHTML='';const ar=lang==='ar';const s=ar?['لنبدع','✦','لنبدع','✦','لنبدع','✦']:[...("LET'S CREATE ✦ LET'S CREATE ✦ ")];s.forEach((c,i)=>{const e=document.createElement('i');e.textContent=c;if(ar){e.style.width='60px';e.style.marginLeft='-30px';e.style.transformOrigin='30px 50px';e.style.fontFamily="'Cairo',sans-serif";e.style.fontSize='14px'}e.style.transform='rotate('+(i*360/s.length)+'deg)';r.appendChild(e)})}
 setForm();
 </script>
 </body>
