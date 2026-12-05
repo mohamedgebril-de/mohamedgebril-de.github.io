@@ -590,12 +590,79 @@ html[dir=rtl] .ftab:nth-child(3n){margin-left:0;margin-right:32px}
 html[dir=rtl] .ftab:hover,html[dir=rtl] .ftab.on{margin-right:0;margin-left:0;border-right-color:#fff;border-left:0}
 html[dir=rtl] .ftab em{margin:0;flex:none}
 @media(max-width:760px){html[dir=rtl] .ftab{margin:0!important;border-radius:50px;border-right:0;padding:10px 16px}}
+
+/* spin badge: desktop left in LTR (away from the photo), mirrored to the right in AR */
+@media(min-width:1000px){.spin{left:3vw!important;right:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;bottom:14px!important;margin-left:0!important}html[lang=ar] .spin{left:auto!important;right:3vw!important}}
+</style>
+<style>
+/* v2.12 header music disc */
+.hl{display:flex;align-items:center;gap:12px;min-width:0}
+#mp{position:relative;display:flex;align-items:center;opacity:0;transform:translateY(-5px) scale(.9);pointer-events:none;transition:opacity .5s,transform .5s}
+body.acted #mp{opacity:1;transform:none;pointer-events:auto}
+#vyn{position:relative;width:40px;height:40px;flex:none;border:0;padding:0;border-radius:50%;cursor:pointer;background:#0d0d0d;box-shadow:0 4px 16px #000a,0 0 0 1px #ffffff24,inset 0 0 12px #000;overflow:hidden;transition:box-shadow .3s,transform .2s}
+#vyn:hover{box-shadow:0 6px 20px #000a,0 0 0 1.5px var(--o),0 0 18px #ff6b3555;transform:scale(1.05)}
+#vyn .vg{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#1a1a1a 0 1.6px,#0b0b0b 2.2px 4.2px),conic-gradient(from 0deg,#ffffff00 0deg 26deg,#ffffff2e 40deg,#ffffff00 58deg 200deg,#ffffff1f 214deg,#ffffff00 234deg);animation:vspin 4.5s linear infinite;animation-play-state:paused}
+#vyn.live .vg{animation-play-state:running}
+#vyn .vl{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--o);box-shadow:0 0 0 2px #00000088}
+#vyn .vl:after{content:'';position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#111}
+@keyframes vspin{to{transform:rotate(360deg)}}
+#vyn.live{box-shadow:0 4px 18px #000a,0 0 0 1.5px var(--o),0 0 16px #ff6b3555}
+#dcard{position:absolute;top:calc(100% + 12px);left:0;width:236px;padding:12px 13px;border-radius:14px;background:#161616f5;border:1px solid #ffffff1f;box-shadow:0 20px 44px #000c;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s;z-index:300;direction:ltr;text-align:left}
+#mp.open #dcard{opacity:1;visibility:visible;transform:none}
+#dcard .dr{display:flex;align-items:center;gap:10px}
+#dcard .dt{flex:1;min-width:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:#f4f1ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dcard .dt .s{display:none}
+#dpl{width:30px;height:30px;flex:none;border:0;border-radius:50%;background:var(--o);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s}
+#dpl:hover{transform:scale(1.08)}
+#dpl svg{width:13px;height:13px;fill:#141414}
+#dpl .pa{display:none}#mp.live #dpl .pp{display:none}#mp.live #dpl .pa{display:block}
+#dcard .dg{height:4px;border-radius:4px;background:#ffffff22;margin:11px 0 6px;cursor:pointer;overflow:hidden}
+#dcard .dg i{display:block;height:100%;width:0;background:var(--o);border-radius:4px}
+#dcard .dm{display:flex;justify-content:space-between;font:600 10.5px 'Space Grotesk',sans-serif;color:#9a9791;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){#dcard .dt .f{display:none}#dcard .dt .s{display:inline}}
+@media(max-width:700px){.hl{gap:9px}#vyn{width:34px;height:34px}#vyn .vl{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}#dcard{width:min(232px,74vw)}}
+@media(max-width:410px){#dcard{left:-4px}}
+</style>
+<style>
+/* v2.13 folder stats + specialties strip, compact */
+.fstats{display:flex;gap:clamp(12px,3vw,26px);margin-top:auto;padding:18px 0 0;border-top:1px solid #14141433}
+.fstats>div{display:flex;flex-direction:column;gap:1px}
+.fstats b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,27px);line-height:1}
+.fstats span{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.7;white-space:nowrap}
+html[lang=ar] .fstats span{letter-spacing:0;font-size:10.5px;text-transform:none}
+.fmq{overflow:hidden;margin:14px 0 12px;padding:7px 0;border-top:1px solid #14141433;border-bottom:1px solid #14141433;direction:ltr}
+.fmq div{display:flex;gap:16px;white-space:nowrap;width:max-content;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#14141499;animation:mq 26s linear infinite}
+.fmq b{color:#14141466}
+@media(max-width:760px){.fstats{gap:14px}.fstats b{font-size:22px}.fmq{margin:10px 0}}
+</style>
+<style>
+/* v2.14 two vinyls + song name, idle collapse */
+.vst{position:relative;width:48px;height:44px;flex:none}
+#vyn{position:absolute!important;right:0;bottom:0;top:auto!important;left:auto!important;width:40px;height:40px}
+.vd2{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#0d0d0d;box-shadow:0 3px 10px #000a,0 0 0 1px #ffffff1a;opacity:.9;transition:box-shadow .3s}
+.vd2 .vg{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#191919 0 1.6px,#0a0a0a 2.2px 4.2px),conic-gradient(from 0deg,#ffffff00 0deg 26deg,#ffffff24 40deg,#ffffff00 58deg 200deg,#ffffff18 214deg,#ffffff00 234deg);animation:vspin 6.5s linear infinite;animation-play-state:paused}
+.vd2:after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--o);box-shadow:0 0 0 1.5px #00000088}
+#mp.live .vd2 .vg{animation-play-state:running}
+#mp.live .vd2{box-shadow:0 3px 12px #000a,0 0 0 1px #ff6b3588}
+.vt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:.02em;color:#b9b5ae;max-width:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .5s}
+body.acted .vt{opacity:1}
+@media(max-width:1180px){.vt{display:none}}
+@media(max-width:700px){.vst{width:40px;height:38px}.vd2{display:none}#vyn{width:36px;height:36px}}
+</style>
+<style>html.lock{overflow:hidden}
+</style>
+<style>
+.fmq{margin:16px 0 0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.fmq div{color:#141414b3!important}
+.fmq b{color:#14141480!important}
 </style>
 </head>
-<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="metadata"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><div id="disc" role="group" aria-label="Music"><button id="dpl" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div class="di"><div class="dt"><span class="f">Chill &amp; Relaxing Lofi</span><span class="s">Lofi</span></div><div class="dg" id="dg"><i id="dgi"></i></div><div class="dm"><span id="dcur">0:00</span><span id="ddur">5:13</span></div></div></div><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
+<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="metadata"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
 
 <header>
+ <div class="hl">
  <a href="#top" class="brand"><img class="bp" src="avatar.jpg" alt="Mohamed Gebril"><span class="bn"><span class="en">Mohamed <b>Gebril</b></span><span class="ar">محمد <b>جبريل</b></span></span></a>
+ <div id="mp" role="group" aria-label="Music"><div class="vst"><span class="vd2" aria-hidden="true"><span class="vg"></span></span><button id="vyn" aria-label="Music" title="Music"><span class="vg"></span><span class="vl"></span></button></div><span class="vt">Chill &amp; Relaxing Lofi</span><div id="dcard"><div class="dr"><span class="dt"><span class="f">Chill &amp; Relaxing Lofi</span><span class="s">Lofi</span></span><button id="dpl" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div><div class="dg" id="dg"><i id="dgi"></i></div><div class="dm"><span id="dcur">0:00</span><span id="ddur">5:13</span></div></div></div>
  <div class="hr">
   <a href="#contact" class="btn"><span class="ar">نتكلم؟</span><span class="en">Let's talk</span></a>
   <button class="ic" id="snd" aria-label="sound" title="Music"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></g><g class="off"><path d="M22 9l-6 6M16 9l6 6"/></g></svg></button>
@@ -610,7 +677,7 @@ html[dir=rtl] .ftab em{margin:0;flex:none}
  <div class="mright">
   <div class="mnav">
    <a href="#top"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
-   <a href="#work"><span class="ar">أعمالي</span><span class="en">Work</span></a>
+   <a href="#" id="mwork"><span class="ar">أعمالي</span><span class="en">Work</span></a>
    <a href="#about"><span class="ar">عني</span><span class="en">About</span></a>
    <a href="#tools"><span class="ar">الأدوات</span><span class="en">Tools</span></a>
    <a href="#contact"><span class="ar">تواصل معي</span><span class="en">Contact</span></a>
@@ -654,16 +721,11 @@ html[dir=rtl] .ftab em{margin:0;flex:none}
  <div class="lap" id="lap" role="button" tabindex="0"><div class="lid"><div class="scr"><div class="mini"><div class="mt"><small><span class="en">SELECTED WORK</span><span class="ar">أفضل الأعمال</span></small><b><span class="en">Mohamed<br>Gebril</span><span class="ar">محمد<br>جبريل</span></b><span class="mb" id="lapbtn"><span class="en">Open the folder</span><span class="ar">افتح الملف</span></span></div><div class="stack" id="mini"></div></div></div></div><div class="deck"></div></div>
  <p class="lhint"><span class="en">Scroll, or tap the laptop</span><span class="ar">اسحب أو دوس على اللابتوب</span></p>
 </section></div></div></div>
-<div class="mq"><div id="mq"></div></div>
 
-<section class="stats"><div class="st rv"><b data-n="14">0</b><span class="ar">مشروع</span><span class="en">Projects</span></div><div class="st rv"><b data-n="150" data-p="+">0</b><span class="ar">تصميم</span><span class="en">Designs</span></div><div class="st rv"><b data-n="5">0</b><span class="ar">أقسام شغل</span><span class="en">Work areas</span></div></section>
 
-<section id="work">
- <h2 class="rv"><span class="ar"><em>أعمالي</em></span><span class="en">My <em>Work</em></span></h2>
- <p class="lead ar">اختار قسم وافتح أي مشروع تشوفه بالتفصيل.</p><p class="lead en">Pick a category and open any project for the full detail.</p>
- <div class="filters" id="filters"></div>
- <div class="grid" id="grid"></div>
-</section>
+
+
+
 
 <section id="about">
  <div class="ab">
@@ -717,7 +779,7 @@ html[dir=rtl] .ftab em{margin:0;flex:none}
 <footer>© <span class="en">Mohamed Gebril</span><span class="ar">محمد جبريل</span></footer>
 
 <div id="fold"><button class="ic x" id="fx2" aria-label="close">✕</button>
- <div class="fsp"><div class="fcv"><div><small><span class="en">SELECTED WORK</span><span class="ar">أفضل الأعمال</span></small><h3><span class="en">Mohamed<br>Gebril</span><span class="ar">محمد<br>جبريل</span></h3><p><span class="en">Graphic designer<br>Brand identity</span><span class="ar">مصمم جرافيك<br>هويات بصرية</span></p></div>
+ <div class="fsp"><div class="fcv"><div><small><span class="en">SELECTED WORK</span><span class="ar">أفضل الأعمال</span></small><h3><span class="en">Mohamed<br>Gebril</span><span class="ar">محمد<br>جبريل</span></h3><p><span class="en">Graphic designer<br>Brand identity</span><span class="ar">مصمم جرافيك<br>هويات بصرية</span></p><div class="fstats"><div><b>16</b><span class="ar">مشروع</span><span class="en">Projects</span></div><div><b>150+</b><span class="ar">تصميم</span><span class="en">Designs</span></div><div><b>5</b><span class="ar">أقسام شغل</span><span class="en">Work areas</span></div></div><div class="fmq"><div id="mq"></div></div></div>
   <div class="tg"><span><span class="en">Pick a tab to open a project</span><span class="ar">اختار تب عشان تفتح مشروع</span></span><b>16</b></div></div>
   <div class="fpg"><div class="fprev" id="fprev"></div><div class="ftabs" id="ftabs"></div></div></div></div>
 <div id="modal"><button class="ic x" id="modx">✕</button><div id="mb"></div></div>
@@ -733,12 +795,12 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.documentElem
 const SUBS=[['lambo','لامبورجيني','Lamborghini'],['dodge','دودج','Dodge'],['raf','راف','RAF']];
 let sub='';const TH={'1-rafv1':'3-rafv1','2-rafv2':'4-rafv2'};
 const carSubs=()=>SUBS.filter(x=>D.some(p=>p.sub===x[0]));
-function renderF(){$('#filters').innerHTML=CATS.map(c=>`<button class="${c[0]===cat?'on':''}" data-c="${c[0]}">${L(c[1],c[2])}</button>`).join('');
+function renderF(){if(!document.getElementById('filters'))return;$('#filters').innerHTML=CATS.map(c=>`<button class="${c[0]===cat?'on':''}" data-c="${c[0]}">${L(c[1],c[2])}</button>`).join('');
  let sf=document.getElementById('subf');
  if(!sf){sf=document.createElement('div');sf.id='subf';sf.className='filters subf';$('#filters').after(sf)}
  sf.style.display='none';sf.innerHTML=''}
 function renderG(){
- let list;let extra='';
+ if(!document.getElementById('grid'))return;let list;let extra='';
  if(cat==='cars')list=D.filter(p=>p.cats.includes('cars'));
  else if(cat==='all'){list=D.filter(p=>!p.sub||p.both);
   const cp=D.filter(p=>p.sub);
@@ -749,10 +811,10 @@ function renderG(){
   <span class="cnt">${p.imgs.length+(p.video?p.video.length:0)}</span>
   <div class="tx"><h3>${L(p.ar,p.en)}</h3><p>${L(p.sub_ar,p.sub_en)}</p></div></div>`).join('');
 }
-$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderF();renderG()};
+const FLT=$('#filters');if(FLT)FLT.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderF();renderG()};
 document.addEventListener('click',e=>{const b=e.target.closest('#subf button');if(!b)return;sub=b.dataset.s;renderF();renderG()});
 let cur=[],ci=0;
-$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;if(c.dataset.cars){cat='cars';renderF();renderG();return}openProj(D.find(p=>p.id===c.dataset.id))};
+const GRD=$('#grid');if(GRD)GRD.onclick=e=>{const c=e.target.closest('.card');if(!c)return;if(c.dataset.cars){cat='cars';renderF();renderG();return}openProj(D.find(p=>p.id===c.dataset.id))};
 function openProj(p){
  cur=p.imgs;
  const vids=(p.video||[]).map(v=>`<figure style="cursor:default"><video src="vid/${v}.mp4" poster="thumb/v${v}.jpg" controls muted playsinline preload="none"></video></figure>`).join('');
@@ -853,8 +915,8 @@ renderG();
 const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const b=x.target,n=+b.dataset.n,p=b.dataset.p||'';let s=null;(function st(t){s=s||t;const k=Math.min(1,(t-s)/1600),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+(k===1?p:'');if(k<1)requestAnimationFrame(st)})(performance.now())}),{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(b=>cio.observe(b));
 // card tilt
-$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
-$('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c)c.style.transform=''});
+GRD&&GRD.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+GRD&&GRD.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c)c.style.transform=''});
 // magnetic buttons
 document.querySelectorAll('.btn,.spin').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 // modal stagger + 2nd marquee
@@ -909,7 +971,7 @@ function renderCS(p){
  <div class="mas">${vids}${rest}</div></div>`;
 }
 window.openProj=function(p){curP=p;renderCS(p);$('#modal').classList.add('on');$('#modal').scrollTop=0;document.body.classList.add('lock')};
-const lockSync=()=>{const any=$('#modal').classList.contains('on')||$('#fold').classList.contains('on')||$('#menu').classList.contains('on');document.body.classList.toggle('lock',any||!!$('#intro'))};
+const lockSync=()=>{const any=$('#modal').classList.contains('on')||$('#fold').classList.contains('on')||$('#menu').classList.contains('on');document.body.classList.toggle('lock',any||!!$('#intro'));document.documentElement.classList.toggle('lock',any||!!$('#intro'))};
 $('#modx').onclick=()=>{$('#modal').classList.remove('on');curP=null;$$('video').forEach(v=>v.pause());lockSync()};
 // ---- folder
 function renderTabs(){
@@ -930,7 +992,7 @@ function enterLap(){if(entering||!lapOpen)return;entering=true;const L=$('#lap')
  L.style.transition='transform 1.15s cubic-bezier(.7,0,.2,1)';L.style.transform=`translate(${innerWidth/2-cx}px,${innerHeight/2-cy}px) scale(${k})`;
  setTimeout(()=>{openFold();setTimeout(()=>{L.style.transition='none';L.style.transform='';L.classList.remove('lit');$('#laptop').classList.remove('entering');entering=false},500)},1050)}
 function openFold(){$('#fold').classList.add('on');$('#fold').scrollTop=0;lockSync()}
-function closeFold(){$('#fold').classList.remove('on');lockSync();lapDone=true}
+function closeFold(){$('#fold').classList.remove('on');lockSync();lapDone=true;scrollTo(0,0)}
 $('#fx2').onclick=closeFold;
 // ---- laptop
 const lap=$('#lap');let lapOpen=false;
@@ -950,9 +1012,9 @@ document.onkeydown=e=>{if(e.key==='Escape'){if($('#lb').classList.contains('on')
  if($('#lb').classList.contains('on')){if(e.key==='ArrowRight')$('#lb .n').click();if(e.key==='ArrowLeft')$('#lb .p').click()}};
 // ---- music (starts only on a tap, low volume, loops)
 const au=$('#bgm');au.volume=.2;$('#vol').value=.2;
-function ui(on){$('#snd').classList.toggle('live',on);$('#disc').classList.toggle('live',on);$('#mplay').classList.toggle('on',on)}
+function ui(on){$('#snd').classList.toggle('live',on);$('#vyn').classList.toggle('live',on);$('#mp').classList.toggle('live',on);$('#mplay').classList.toggle('on',on)}
 function toggleMusic(e){if(e)e.stopPropagation();if(au.paused){au.play().then(()=>ui(true)).catch(()=>ui(false))}else{au.pause();ui(false)}}
-$('#snd').onclick=toggleMusic;$('#dpl').onclick=toggleMusic;const dsc=()=>$('#disc').classList.toggle('cmp',scrollY>innerHeight*.5);const fm=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';au.addEventListener('timeupdate',()=>{$('#disc').style.setProperty('--p',(au.duration?au.currentTime/au.duration*100:0).toFixed(2));$('#dgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('#dcur').textContent=fm(au.currentTime);$('#ddur').textContent=fm(au.duration)});au.addEventListener('loadedmetadata',()=>{$('#ddur').textContent=fm(au.duration)});$('#dg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}e.stopPropagation()});$('#pbtn').onclick=toggleMusic;
+$('#snd').onclick=toggleMusic;$('#dpl').onclick=toggleMusic;$('#vyn').onclick=e=>{e.stopPropagation();const m=$('#mp');m.classList.toggle('open');clearTimeout(window._idt);if(m.classList.contains('open'))window._idt=setTimeout(()=>m.classList.remove('open'),9000)};document.addEventListener('click',e=>{if(!e.target.closest('#mp'))$('#mp').classList.remove('open')});const act=()=>{if(document.body.classList.contains('acted'))return;document.body.classList.add('acted')};['wheel','touchstart','pointerdown','keydown'].forEach(v=>addEventListener(v,act,{passive:true}));addEventListener('scroll',act,{passive:true});const fm=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';au.addEventListener('timeupdate',()=>{$('#vyn').style.setProperty('--p',(au.duration?au.currentTime/au.duration*100:0).toFixed(2));$('#dgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('#dcur').textContent=fm(au.currentTime);$('#ddur').textContent=fm(au.duration)});au.addEventListener('loadedmetadata',()=>{$('#ddur').textContent=fm(au.duration)});$('#dg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}e.stopPropagation()});$('#pbtn').onclick=toggleMusic;
 $('#vol').oninput=e=>{au.volume=+e.target.value};
 au.addEventListener('timeupdate',()=>{$('#pgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 // ---- cursor: small dot + ring, no sound, no trail
@@ -982,14 +1044,15 @@ function step(d){ // any small scroll runs the whole stage
     if(zt<1){if(now<lockTo)return true;if(d<.004)return true;zt=1;lockTo=now+900;return true}
     if(scrollY<=2&&ct<1){if(now<lockTo)return true;if(d<.004)return true;ct=1;lockTo=now+1000;return true}
     if(scrollY<=2&&ct>=1&&!lapDone){if(!cubeDone||!lapOpen||entering||now<lockTo||now-cubeAt<900)return true;if(d<.004)return true;lockTo=now+1400;enterLap();return true}
+    if(scrollY<=2&&ct>=1&&lapDone){if(now<lockTo)return true;if(d<.004)return true;lockTo=now+900;openFold();return true}
     return false}
   if(d<0){if(scrollY<=2&&ct>0){if(now<lockTo||entering)return true;if(d>-.004)return true;ct=0;cubeDone=false;lapDone=false;lockTo=now+1000;setTimeout(()=>{lap.classList.remove('open');lapOpen=false},600);return true}return false}
   return false}
-addEventListener('wheel',e=>{if(step(e.deltaY/200))e.preventDefault()},{passive:false});
+const MW=document.getElementById('mwork');if(MW)MW.onclick=e=>{e.preventDefault();closeMenu();zt=1;zc=1;ct=1;cc=1;cubeDone=true;openLap();openFold()};addEventListener('wheel',e=>{if(step(e.deltaY/200))e.preventDefault()},{passive:false});
 let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;lastEv=0},{passive:true});
 addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY;if(step((ty-y)/(innerHeight*.7)*4))e.preventDefault();ty=y},{passive:false});
-addEventListener('keydown',e=>{if(ovl()||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(['ArrowDown','PageDown',' '].includes(e.key)){if(zt<1){e.preventDefault();zt=1}else if(scrollY<=2&&ct<1){e.preventDefault();ct=1}else if(scrollY<=2&&cubeDone&&lapOpen&&!lapDone){e.preventDefault();enterLap()}}else if(['ArrowUp','PageUp'].includes(e.key)&&scrollY<=2&&ct>0){e.preventDefault();ct=0}});
-addEventListener('scroll',()=>{if(scrollY>8&&zt<1)zt=1;if(scrollY>8&&ct<1)ct=1;if(scrollY>8)lapDone=true},{passive:true});
+addEventListener('keydown',e=>{if(ovl()||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(['ArrowDown','PageDown',' '].includes(e.key)){if(zt<1){e.preventDefault();zt=1}else if(scrollY<=2&&ct<1){e.preventDefault();ct=1}else if(scrollY<=2&&cubeDone&&lapOpen&&!lapDone){e.preventDefault();enterLap()}else if(scrollY<=2&&lapDone){e.preventDefault();openFold()}}else if(['ArrowUp','PageUp'].includes(e.key)&&scrollY<=2&&ct>0){e.preventDefault();ct=0}});
+addEventListener('scroll',()=>{if(scrollY>8&&zt<1)zt=1;if(scrollY>8&&ct<1)ct=1;if(scrollY>8)lapDone=true;$('#mp').classList.remove('open')},{passive:true});
 hero.addEventListener('click',e=>{if(zc<.9){e.preventDefault();e.stopPropagation();zt=1;return}if(!e.target.closest('a,button,input,select,textarea,.btn')&&ct<1)ct=1},true);
 addEventListener('hashchange',()=>{zt=1});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{zt=1;if(a.getAttribute('href')==='#top'){ct=0}else if(a.getAttribute('href')!=='#'){ct=1;lapDone=true}},true));
