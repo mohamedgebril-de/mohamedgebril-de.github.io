@@ -723,6 +723,8 @@ setForm();
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ar=()=>document.documentElement.lang==='ar';
 const X=(a,e)=>ar()?a:e;
+const catName=p=>p.cats.filter(c=>c!=='all').map(c=>{const k=CATS.find(x=>x[0]===c);return k?X(k[1],k[2]):''}).filter(Boolean).join(' · ');
+let curP=null;
 function renderCS(p){
  cur=p.imgs;
  const vids=(p.video||[]).map(v=>`<figure style="cursor:default"><video src="vid/${v}.mp4" poster="thumb/v${v}.jpg" controls muted playsinline preload="none"></video></figure>`).join('');
