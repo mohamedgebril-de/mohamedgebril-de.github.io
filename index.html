@@ -462,7 +462,7 @@ html[lang=ar] .spin{left:auto!important;right:3vw!important}
 
 /* v2.2 cube stage */
 #cube{position:relative;height:var(--ch,100vh);perspective:2600px;perspective-origin:50% 50%;overflow:hidden;background:#0d0d0d}
-#prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--cw,100vw)/-2)) rotateY(var(--ca,0deg));will-change:transform}
+#prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--cw,100vw)/-2 - var(--cd,0px))) rotateY(var(--ca,0deg));will-change:transform}
 #cube .cface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0d0d0d}
 #cube .cfa{transform:translateZ(calc(var(--cw,100vw)/2))}
 #cube .cfb{transform:rotateY(90deg) translateZ(calc(var(--cw,100vw)/2))}
@@ -551,8 +551,48 @@ html[lang=ar] .spin{right:3vw!important;left:auto!important}
 #cube.done #prism{transform:none!important}#cube.done .cfb{transform:none!important}#cube.done .cfa{display:none}
 @keyframes scrFlash{0%{opacity:0}22%{opacity:.55}100%{opacity:0}}
 </style>
+<style>/* v2.8 */
+#disc{transition:width .35s,padding .35s,box-shadow .3s!important}
+#disc.cmp{width:158px!important;padding:6px 10px 6px 6px!important;gap:8px}
+#disc.cmp button{width:28px;height:28px}#disc.cmp button svg{width:12px;height:12px}
+#disc.cmp .dt{font-size:10.5px}#disc.cmp .dg{margin:5px 0 0}#disc.cmp .dm{display:none}
+.lap{width:min(36vw,390px)!important}
+@media(max-width:700px){.lap{width:min(62vw,260px)!important}}
+.mini{background:radial-gradient(circle at 70% 20%,#ff8a5ac0,transparent 62%),radial-gradient(circle at 20% 90%,#ff6b3550,transparent 60%),#2a1b14!important}
+.lap.open .scr{box-shadow:inset 0 0 0 1px #000,0 0 150px 20px #ff6b35aa!important}
+.lap.lit .scr:after{opacity:.9!important;animation:none!important;transition:opacity .8s}
+#zhint{display:none!important}
+
+</style>
+<style>/* v2.9 header music bar + AR folder tabs */
+#disc,#disc.cmp{position:fixed!important;left:calc(5vw + 235px)!important;top:15px!important;bottom:auto!important;width:206px!important;height:42px!important;padding:4px 14px 4px 4px!important;border-radius:50px!important;gap:9px!important;background:#1b1b1bd9!important;border:1px solid #ffffff26!important;box-shadow:none!important;z-index:130!important;backdrop-filter:blur(8px)}
+#disc.live{border-color:var(--o)!important}
+#disc button,#disc.cmp button{width:32px;height:32px}
+#disc button svg,#disc.cmp button svg{width:13px;height:13px}
+#disc .dt,#disc.cmp .dt{font-size:11px;line-height:1.1}
+#disc .dt .s{display:none}
+#disc .dg,#disc.cmp .dg{margin:5px 0 0!important;height:3px}
+#disc .dm,#disc.cmp .dm{display:none!important}
+@media(max-width:1180px){#disc,#disc.cmp{width:150px!important}#disc .dt .f{display:none}#disc .dt .s{display:inline}}
+@media(max-width:700px){
+#disc,#disc.cmp{left:auto!important;right:calc(3vw + 150px)!important;top:15px!important;width:40px!important;height:40px!important;padding:3px!important;border:0!important;border-radius:50%!important;background:conic-gradient(var(--o) calc(var(--p,0)*1%),#ffffff33 0)!important}
+#disc .di{display:none}
+#disc button,#disc.cmp button{width:34px;height:34px}
+.brand{font-size:13.5px!important}
+}
+@media(max-width:410px){#disc,#disc.cmp{left:68px!important;right:auto!important}.brand .bn{display:none}}
+/* arabic folder tabs */
+html[dir=rtl] .ftabs{direction:rtl}
+.ftab>span{display:block;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[dir=rtl] .ftab{display:flex;align-items:center;gap:8px;text-align:right;direction:rtl;border-radius:0 12px 12px 0;margin-left:0;margin-right:12px;padding:11px 16px 11px 14px;border-left:0;border-right:4px solid #333}
+html[dir=rtl] .ftab:nth-child(3n+2){margin-left:0;margin-right:22px}
+html[dir=rtl] .ftab:nth-child(3n){margin-left:0;margin-right:32px}
+html[dir=rtl] .ftab:hover,html[dir=rtl] .ftab.on{margin-right:0;margin-left:0;border-right-color:#fff;border-left:0}
+html[dir=rtl] .ftab em{margin:0;flex:none}
+@media(max-width:760px){html[dir=rtl] .ftab{margin:0!important;border-radius:50px;border-right:0;padding:10px 16px}}
+</style>
 </head>
-<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="metadata"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><div id="disc" role="group" aria-label="Music"><button id="dpl" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div class="di"><div class="dt">Chill &amp; Relaxing Lofi</div><div class="dg" id="dg"><i id="dgi"></i></div><div class="dm"><span id="dcur">0:00</span><span id="ddur">5:13</span></div></div></div><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
+<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="metadata"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><div id="disc" role="group" aria-label="Music"><button id="dpl" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div class="di"><div class="dt"><span class="f">Chill &amp; Relaxing Lofi</span><span class="s">Lofi</span></div><div class="dg" id="dg"><i id="dgi"></i></div><div class="dm"><span id="dcur">0:00</span><span id="ddur">5:13</span></div></div></div><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
 
 <header>
  <a href="#top" class="brand"><img class="bp" src="avatar.jpg" alt="Mohamed Gebril"><span class="bn"><span class="en">Mohamed <b>Gebril</b></span><span class="ar">محمد <b>جبريل</b></span></span></a>
@@ -598,7 +638,7 @@ html[lang=ar] .spin{right:3vw!important;left:auto!important}
   </div>
  </div>
  <a href="#contact" class="spin" aria-label="contact"><div class="rt" id="rt"></div><b>↗</b></a>
- <div class="tag"><span class="en">Graphic Designer | Event Design</span><span class="ar">مصمم جرافيك | تصميم فعاليات</span><span id="tw"></span></div>
+ <div class="tag"><span class="en">Graphic Designer | </span><span class="ar">مصمم جرافيك | </span><span id="tw">Brand Identity</span><i class="cur"></i></div>
  <h1><span class="en">Mohamed<br><em>Gebril</em></span><span class="ar">محمد<br><em>جبريل</em></span></h1>
  <p class="sub ar">مصمم جرافيك متخصص في الهويات البصرية. بحوّل الفكرة لبراند يتشاف.</p>
  <p class="sub en">A graphic designer who builds brand identities. I turn an idea into a brand people notice.</p>
@@ -612,7 +652,7 @@ html[lang=ar] .spin{right:3vw!important;left:auto!important}
  <h2 class="rv"><span class="ar">افتح <em>اللابتوب</em></span><span class="en">Open the <em>laptop</em></span></h2>
  <p class="lead ar">جوّاه ملف الشغل. افتحه وشوف المشاريع.</p><p class="lead en">The work folder is inside. Open it and pick a project.</p>
  <div class="lap" id="lap" role="button" tabindex="0"><div class="lid"><div class="scr"><div class="mini"><div class="mt"><small><span class="en">SELECTED WORK</span><span class="ar">أفضل الأعمال</span></small><b><span class="en">Mohamed<br>Gebril</span><span class="ar">محمد<br>جبريل</span></b><span class="mb" id="lapbtn"><span class="en">Open the folder</span><span class="ar">افتح الملف</span></span></div><div class="stack" id="mini"></div></div></div></div><div class="deck"></div></div>
- <p class="lhint"><span class="en">Tap the screen</span><span class="ar">دوس على الشاشة</span></p>
+ <p class="lhint"><span class="en">Scroll, or tap the laptop</span><span class="ar">اسحب أو دوس على اللابتوب</span></p>
 </section></div></div></div>
 <div class="mq"><div id="mq"></div></div>
 
@@ -781,6 +821,7 @@ const startHero=()=>{h1.classList.add('go');hero.classList.add('go')};
 setTimeout(startHero,2800);
 // typewriter
 const words=['Brand Identity','Logo Design','Social Media','Event Design','AI Visual'];const wordsAr=['هويات بصرية','تصميم شعارات','سوشيال ميديا','تصميم فعاليات','فيجوال بالذكاء الاصطناعي'];let wi=0,wc=0,del=false;
+(function tw(){const w=(lang==='ar'?wordsAr:words)[wi];wc+=del?-1:1;$('#tw').textContent=w.slice(0,wc);let d=del?40:90;if(!del&&wc===w.length){del=true;d=1400}else if(del&&wc===0){del=false;wi=(wi+1)%words.length;d=300}setTimeout(tw,d)})();
 
 // progress + glow + parallax
 const prog=$('#prog'),glow=$('#glow');let mx=innerWidth/2,my=innerHeight/2,hasPtr=false;
@@ -872,7 +913,7 @@ const lockSync=()=>{const any=$('#modal').classList.contains('on')||$('#fold').c
 $('#modx').onclick=()=>{$('#modal').classList.remove('on');curP=null;$$('video').forEach(v=>v.pause());lockSync()};
 // ---- folder
 function renderTabs(){
- $('#ftabs').innerHTML=D.map((p,i)=>`<button class="ftab${i===0?' on':''}" data-id="${p.id}"><em>${String(i+1).padStart(2,'0')}</em>${X(p.ar,p.en)}</button>`).join('');
+ $('#ftabs').innerHTML=D.map((p,i)=>`<button class="ftab${i===0?' on':''}" data-id="${p.id}"><em>${String(i+1).padStart(2,'0')}</em><span>${X(p.ar,p.en)}</span></button>`).join('');
  prev(D.find(p=>p.id===(window._pv||D[0].id)));
 }
 function prev(p){window._pv=p.id;$$('.ftab').forEach(t=>t.classList.toggle('on',t.dataset.id===p.id));
@@ -911,11 +952,11 @@ document.onkeydown=e=>{if(e.key==='Escape'){if($('#lb').classList.contains('on')
 const au=$('#bgm');au.volume=.2;$('#vol').value=.2;
 function ui(on){$('#snd').classList.toggle('live',on);$('#disc').classList.toggle('live',on);$('#mplay').classList.toggle('on',on)}
 function toggleMusic(e){if(e)e.stopPropagation();if(au.paused){au.play().then(()=>ui(true)).catch(()=>ui(false))}else{au.pause();ui(false)}}
-$('#snd').onclick=toggleMusic;$('#dpl').onclick=toggleMusic;const fm=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';au.addEventListener('timeupdate',()=>{$('#dgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('#dcur').textContent=fm(au.currentTime);$('#ddur').textContent=fm(au.duration)});au.addEventListener('loadedmetadata',()=>{$('#ddur').textContent=fm(au.duration)});$('#dg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}e.stopPropagation()});$('#pbtn').onclick=toggleMusic;
+$('#snd').onclick=toggleMusic;$('#dpl').onclick=toggleMusic;const dsc=()=>$('#disc').classList.toggle('cmp',scrollY>innerHeight*.5);const fm=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';au.addEventListener('timeupdate',()=>{$('#disc').style.setProperty('--p',(au.duration?au.currentTime/au.duration*100:0).toFixed(2));$('#dgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('#dcur').textContent=fm(au.currentTime);$('#ddur').textContent=fm(au.duration)});au.addEventListener('loadedmetadata',()=>{$('#ddur').textContent=fm(au.duration)});$('#dg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}e.stopPropagation()});$('#pbtn').onclick=toggleMusic;
 $('#vol').oninput=e=>{au.volume=+e.target.value};
 au.addEventListener('timeupdate',()=>{$('#pgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 // ---- cursor: small dot + ring, no sound, no trail
-if(matchMedia('(pointer:fine)').matches){const c=$('#cur'),r=$('#ring');let x=-100,y=-100,rx=-100,ry=-100,on=false;
+if(false&&matchMedia('(pointer:fine)').matches){const c=$('#cur'),r=$('#ring');let x=-100,y=-100,rx=-100,ry=-100,on=false;
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!on){on=true;rx=x;ry=y;document.body.classList.add('cur-on')}c.style.transform=`translate(${x}px,${y}px)`;
   const h=e.target.closest&&e.target.closest('a,button,.card,input,select,textarea,figure,.tool,.ftab,.lap,.fprev');r.classList.toggle('hov',!!h);document.body.classList.toggle('cur-hov',!!h);document.body.classList.toggle('cur-txt',!!(e.target.closest&&e.target.closest('input,textarea')))},{passive:true});
  addEventListener('pointerdown',()=>r.classList.add('dn'));addEventListener('pointerup',()=>r.classList.remove('dn'));
@@ -923,26 +964,26 @@ if(matchMedia('(pointer:fine)').matches){const c=$('#cur'),r=$('#ring');let x=-1
 // ---- hero: starts zoomed on the face, first scroll zooms out
 const hero=$('.hero');const ZS=()=>innerWidth<1000?2.7:2.3;let T0=[0,0];
 function setOrigin(){hero.style.setProperty('--z',1);hero.style.setProperty('--tx','0px');hero.style.setProperty('--ty','0px');const ph=$('#scene').getBoundingClientRect(),hr=hero.getBoundingClientRect();const ox=ph.left+ph.width/2,oy=ph.top+ph.height/2;hero.style.setProperty('--ox',(ox-hr.left)+'px');hero.style.setProperty('--oy',(oy-hr.top)+'px');const fx=ox,fy=ph.top+ph.height*.4,z=ZS(),cx=innerWidth/2,cy=innerHeight*.5;T0=[cx-ox-z*(fx-ox),cy-oy-z*(fy-oy)];applyZ()}
-let zt=scrollY>8?1:0,zc=zt,ct=scrollY>8?1:0,cc=ct,cubeDone=false,cubeAt=0;
+let zt=1,zc=1,ct=scrollY>8?1:0,cc=ct,cubeDone=false,cubeAt=0;
 const ease=x=>1-Math.pow(1-x,2.2),ease2=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.min(1,Math.max(0,x));
 const cube=$('#cube');
 function sizeCube(){cube.style.setProperty('--ch',innerHeight+'px');cube.style.setProperty('--cw',cube.clientWidth+'px')}
 function applyZ(){const e=ease(cl(zc));hero.style.setProperty('--z',(1+(ZS()-1)*(1-e)).toFixed(4));hero.style.setProperty('--tx',(T0[0]*(1-e)).toFixed(1)+'px');hero.style.setProperty('--ty',(T0[1]*(1-e)).toFixed(1)+'px');const o=cl((zc-.55)/.4);hero.querySelectorAll('.spin,.cue').forEach(n=>n.style.opacity=o);$('#zhint').style.opacity=Math.max(0,1-zc*3)*(document.body.classList.contains('lock')?0:1);hero.style.setProperty('--bo',innerWidth<1000?cl((zc-.6)/.35).toFixed(3):1);hero.classList.toggle('zoomed',zc<.02)
- const c=1-Math.pow(1-cl(cc),2.4);cube.classList.toggle('done',cc>=.999&&ct===1);$('#prism').style.setProperty('--ca',(-90*c).toFixed(2)+'deg');cube.style.setProperty('--sh',(Math.sin(c*Math.PI)*.55).toFixed(3));
+ const c=1-Math.pow(1-cl(cc),2.4);cube.classList.toggle('done',cc>=.999&&ct===1);cube.style.setProperty('--cd',(Math.sin(c*Math.PI)*(cube.clientWidth*.4+260)).toFixed(1)+'px');$('#prism').style.setProperty('--ca',(-90*c).toFixed(2)+'deg');cube.style.setProperty('--sh',(Math.sin(c*Math.PI)*.55).toFixed(3));
  if(ct===1&&cc>.985&&!cubeDone){cubeDone=true;cubeAt=performance.now();document.querySelectorAll('#laptop .rv').forEach(n=>n.classList.add('in'));setTimeout(openLap,250)}
  if(ct===0&&cc<.5)cubeDone=false}
 (function zl(){zc+=(zt-zc)*.11;if(Math.abs(zt-zc)<.001)zc=zt;cc+=(ct-cc)*.1;if(Math.abs(ct-cc)<.0008)cc=ct;applyZ();requestAnimationFrame(zl)})();
 const ovl=()=>document.body.classList.contains('lock');
 let lockTo=0,lastEv=0;
 function step(d){ // any small scroll runs the whole stage
-  if(ovl())return false;
-  const now=performance.now();const gap=now-lastEv;lastEv=now;if(gap<140&&d>0&&now<lockTo+400)return true;
+  const now=performance.now();
+  if(ovl()){const f=$('#fold');if(d<0&&f.classList.contains('on')&&f.scrollTop<=2){if(now<lockTo)return true;if(d>-.004)return true;lockTo=now+900;closeFold();return true}return false}const gap=now-lastEv;lastEv=now;if(gap<140&&d>0&&now<lockTo+400)return true;
   if(d>0){
     if(zt<1){if(now<lockTo)return true;if(d<.004)return true;zt=1;lockTo=now+900;return true}
     if(scrollY<=2&&ct<1){if(now<lockTo)return true;if(d<.004)return true;ct=1;lockTo=now+1000;return true}
     if(scrollY<=2&&ct>=1&&!lapDone){if(!cubeDone||!lapOpen||entering||now<lockTo||now-cubeAt<900)return true;if(d<.004)return true;lockTo=now+1400;enterLap();return true}
     return false}
-  if(d<0){if(scrollY<=2&&ct>0&&!lapDone){if(now<lockTo)return true;if(d>-.004)return true;ct=0;cubeDone=false;lockTo=now+1000;return true}return false}
+  if(d<0){if(scrollY<=2&&ct>0){if(now<lockTo||entering)return true;if(d>-.004)return true;ct=0;cubeDone=false;lapDone=false;lockTo=now+1000;setTimeout(()=>{lap.classList.remove('open');lapOpen=false},600);return true}return false}
   return false}
 addEventListener('wheel',e=>{if(step(e.deltaY/200))e.preventDefault()},{passive:false});
 let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;lastEv=0},{passive:true});
