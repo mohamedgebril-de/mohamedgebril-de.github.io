@@ -501,8 +501,24 @@ html[dir=rtl] .fld select{background-position:left 16px center}
 .card,.tool,.fprev,.ftab{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s,background .25s}
 .tool:hover{transform:translateY(-4px);border-color:#ff6b3566}
 </style>
+<style>/* v2.4 mobile badges */
+@media(max-width:999px){.fl{width:50px!important;height:50px!important;font-size:20px!important;border-radius:14px!important}.fb{width:56px!important;height:56px!important;font-size:23px!important}.fc{font-size:15px!important}
+.fa{top:4%!important;inset-inline-start:3%!important}.fb{top:46%!important;inset-inline-end:3%!important}.fc{bottom:8%!important;inset-inline-start:3%!important}
+.chip{bottom:2%!important;inset-inline-end:3%!important;padding:6px 12px!important;font-size:11px!important}
+.fl,.chip{opacity:var(--bo,1)}}
+</style>
+<style>/* v2.5 pen cursor */
+#cur{width:20px!important;height:20px!important;margin:-1px 0 0 -10px!important;border-radius:0!important;background:none!important;box-shadow:none!important;transition:none!important;filter:drop-shadow(0 2px 3px #0008)}
+#cur svg{display:block;transform:rotate(-40deg);transform-origin:50% 5%;transition:transform .25s}
+#cur .pn{fill:#fff;stroke:#111;stroke-width:1.2;stroke-linejoin:round;transition:fill .2s}
+#cur .ph2{fill:#111}#cur .ps{stroke:#111;stroke-width:1.2;fill:none}
+body.cur-hov #cur{width:20px!important;height:20px!important;margin:-1px 0 0 -10px!important;background:none!important}
+body.cur-hov #cur .pn{fill:var(--o)}
+body.cur-hov #cur svg{transform:rotate(-40deg) scale(1.12)}
+body.cur-on #ring,#ring{display:none!important}
+</style>
 </head>
-<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="none"></audio><div id="cur"></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><button id="disc" aria-label="Music" title="Music"><span class="g"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span></button><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
+<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="none"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><button id="disc" aria-label="Music" title="Music"><span class="g"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span></button><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
 
 <header>
  <a href="#top" class="brand"><img class="bp" src="avatar.jpg" alt="Mohamed Gebril"><span class="bn"><span class="en">Mohamed <b>Gebril</b></span><span class="ar">محمد <b>جبريل</b></span></span></a>
@@ -876,7 +892,7 @@ let zt=scrollY>8?1:0,zc=zt,ct=scrollY>8?1:0,cc=ct,cubeDone=false,cubeAt=0;
 const ease=x=>1-Math.pow(1-x,2.2),ease2=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.min(1,Math.max(0,x));
 const cube=$('#cube');
 function sizeCube(){const h=innerHeight;cube.style.setProperty('--ch',h+'px')}
-function applyZ(){const e=ease(cl(zc));hero.style.setProperty('--z',(1+(ZS()-1)*(1-e)).toFixed(4));hero.style.setProperty('--tx',(T0[0]*(1-e)).toFixed(1)+'px');hero.style.setProperty('--ty',(T0[1]*(1-e)).toFixed(1)+'px');const o=cl((zc-.55)/.4);hero.querySelectorAll('.spin,.cue').forEach(n=>n.style.opacity=o);$('#zhint').style.opacity=Math.max(0,1-zc*3)*(document.body.classList.contains('lock')?0:1);hero.classList.toggle('zoomed',zc<.02)
+function applyZ(){const e=ease(cl(zc));hero.style.setProperty('--z',(1+(ZS()-1)*(1-e)).toFixed(4));hero.style.setProperty('--tx',(T0[0]*(1-e)).toFixed(1)+'px');hero.style.setProperty('--ty',(T0[1]*(1-e)).toFixed(1)+'px');const o=cl((zc-.55)/.4);hero.querySelectorAll('.spin,.cue').forEach(n=>n.style.opacity=o);$('#zhint').style.opacity=Math.max(0,1-zc*3)*(document.body.classList.contains('lock')?0:1);hero.style.setProperty('--bo',innerWidth<1000?cl((zc-.6)/.35).toFixed(3):1);hero.classList.toggle('zoomed',zc<.02)
  const c=ease2(cl(cc));$('#prism').style.setProperty('--ca',(-90*c).toFixed(2)+'deg');cube.style.setProperty('--sh',(Math.sin(c*Math.PI)*.55).toFixed(3));
  if(ct===1&&cc>.985&&!cubeDone){cubeDone=true;cubeAt=performance.now();document.querySelectorAll('#laptop .rv').forEach(n=>n.classList.add('in'));setTimeout(openLap,250)}
  if(ct===0&&cc<.5)cubeDone=false}
