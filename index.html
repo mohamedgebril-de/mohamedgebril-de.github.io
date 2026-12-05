@@ -1110,7 +1110,7 @@ const ovl=()=>document.body.classList.contains('lock');
 let lockTo=0,lastEv=0;
 function step(d){ // any small scroll runs the whole stage
   const now=performance.now();
-  if(ovl()){const f=$('#fold');if(d<0&&f.classList.contains('on')&&f.scrollTop<=2){if(now<lockTo)return true;if(d>-.004)return true;lockTo=now+900;closeFold();return true}return false}const gap=now-lastEv;lastEv=now;if(gap<140&&d>0&&now<lockTo+400)return true;
+  if(ovl())return false;const gap=now-lastEv;lastEv=now;if(gap<140&&d>0&&now<lockTo+400)return true;
   if(d>0){
     if(zt<1){if(now<lockTo)return true;if(d<.004)return true;zt=1;lockTo=now+900;return true}
     if(scrollY<=2&&ct<1){if(now<lockTo)return true;if(d<.004)return true;ct=1;lockTo=now+1000;return true}
