@@ -501,6 +501,53 @@ html[dir=rtl] .fld select{background-position:left 16px center}
 .card,.tool,.fprev,.ftab{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s,background .25s}
 .tool:hover{transform:translateY(-4px);border-color:#ff6b3566}
 
+
+/* v2.16 capsule player */
+.h1r{display:inline-flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
+.cap{display:inline-flex;align-items:center;gap:10px;height:clamp(44px,4.6vw,58px);padding:0 clamp(10px,1.2vw,16px);border-radius:999px;background:linear-gradient(180deg,#1d1d1d,#0b0b0b);border:1px solid #ff6b3573;box-shadow:0 0 0 1px #ff6b3526,0 0 26px #ff6b3540,0 16px 34px #000b,inset 0 1px 0 #ffffff1a;vertical-align:middle;flex:0 0 auto;direction:ltr}
+.cd{position:relative;width:clamp(30px,3.1vw,40px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#1d1d1d 0 2px,#0c0c0c 2px 4px);border:1px solid #ffffff14;flex:0 0 auto;display:grid;place-items:center;overflow:hidden}
+.cd::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#ffffff30 0 14deg,transparent 14deg 170deg,#ffffff18 170deg 190deg,transparent 190deg 360deg)}
+.cd::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffc4a3,#FF6B35 55%,#c2491c);box-shadow:0 0 10px #ff6b3566,0 0 0 1px #ffffff33}
+.cap.live .cd1{animation:spin 4.5s linear infinite}
+.cap.live .cd2{animation:spin 6.5s linear infinite reverse}
+.cmid{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ct{font:600 clamp(11px,1.05vw,13px)/1.1 'Space Grotesk',sans-serif;color:#f4f1ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(88px,11vw,150px)}
+.cbar{position:relative;height:3px;border-radius:99px;background:#ffffff24;overflow:hidden}
+.cbar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#FF6B35,#ffb347);border-radius:99px}
+.cpl{width:clamp(26px,2.7vw,32px);aspect-ratio:1;border-radius:50%;border:1px solid #ff8a5c;background:linear-gradient(180deg,#ff7d4a,#FF6B35);color:#141414;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;box-shadow:0 0 14px #ff6b3566}
+.cpl svg{width:45%;height:45%;fill:currentColor}
+.cpl .pa,.cpl.playing .pp{display:none}
+.cpl.playing .pa{display:block}
+.dockp{display:none;position:fixed;top:11px;inset-inline-start:4vw;z-index:80;align-items:center;gap:9px;padding:4px 12px 4px 4px;border-radius:999px;background:#0b0b0be6;border:1px solid #ffffff1f;box-shadow:0 12px 28px #000b}
+body.dock .dockp{display:flex}
+.dpa{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid #ffffff26;flex:0 0 auto}
+.dpn{font:600 12px/1.15 'Space Grotesk',sans-serif;color:#f4f1ec;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.dpn b{color:#FF6B35;font-weight:700}
+.dpp{width:34px;height:34px;border-radius:50%;border:1px solid #ff6b3566;background:#0b0b0bf2;color:#FF6B35;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;box-shadow:0 10px 24px #000a}
+.dpp svg{width:45%;height:45%;fill:currentColor}
+.dpp .pa,.dpp.playing .pp{display:none}
+.dpp.playing .pa{display:block}
+.h1r em{white-space:nowrap;flex:0 0 auto}
+.cap{min-width:0}
+@media(max-width:999px){
+ .h1r{gap:8px}
+ .cap{height:44px;padding:0 8px;gap:6px}
+ .cd{width:26px}
+ .cpl{width:22px}
+ .ct{max-width:88px;font-size:10.5px}
+ .cmid{flex:1 1 auto;min-width:34px}
+ .dpa{width:30px;height:30px}
+ .dpn{font-size:11px;max-width:110px}
+ .dpp{width:30px;height:30px}
+}
+@media(max-width:480px){
+ .cap{height:40px;padding:0 7px;gap:5px}
+ .cd{width:23px}
+ .cpl{width:20px}
+ .ct{display:none}
+ .cmid{min-width:26px;gap:0}
+ .cbar{height:2px}
+}
 @keyframes tlsway{0%,100%{transform:rotateY(7deg) rotateX(2deg)}50%{transform:rotateY(-7deg) rotateX(-2deg)}}
 @media(max-width:999px){
  .tl{animation:tlsway 9s ease-in-out infinite}
@@ -680,6 +727,7 @@ body.acted .vt{opacity:1}
   <button class="ic burger pill" id="bg" aria-label="menu"><span class="bi"><i></i><i></i><i></i></span><span class="bt"><span class="ar">الرئيسية</span><span class="en">Home</span></span></button>
  </div>
 </header>
+<div class="dockp"><img class="dpa" src="avatar.jpg" alt="Mohamed Gebril"><span class="dpn"><span class="en">Mohamed <b>Gebril</b></span><span class="ar">محمد <b>جبريل</b></span></span><button class="dpp cpl" type="button" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div>
 <nav id="menu"><div class="mcard">
  <button class="ic x" id="mx" aria-label="close">✕</button>
  <div class="mleft"><div class="mph"><img src="avatar.jpg" alt="Mohamed Gebril"></div>
@@ -716,7 +764,7 @@ body.acted .vt{opacity:1}
  </div>
  <a href="#contact" class="spin" aria-label="contact"><div class="rt" id="rt"></div><b>↗</b></a>
  <div class="tag"><span class="en">Graphic Designer | </span><span class="ar">مصمم جرافيك | </span><span id="tw">Brand Identity</span><i class="cur"></i></div>
- <h1><span class="en">Mohamed<br><em>Gebril</em></span><span class="ar">محمد<br><em>جبريل</em></span></h1>
+ <h1><span class="en">Mohamed<br><span class="h1r"><em>Gebril</em><span class="cap capen" data-ns role="group" aria-label="Music player"><span class="cd cd1" aria-hidden="true"></span><span class="cmid"><span class="ct">Chill &amp; Relaxing Lofi</span><span class="cbar"><i></i></span></span><span class="cd cd2" aria-hidden="true"></span><button class="cpl" type="button" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></span></span></span><span class="ar">محمد<br><span class="h1r"><em>جبريل</em><span class="cap capar" data-ns role="group" aria-label="Music player"><span class="cd cd1" aria-hidden="true"></span><span class="cmid"><span class="ct">Chill &amp; Relaxing Lofi</span><span class="cbar"><i></i></span></span><span class="cd cd2" aria-hidden="true"></span><button class="cpl" type="button" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></span></span></span></h1>
  <p class="sub ar">مصمم جرافيك متخصص في الهويات البصرية. بحوّل الفكرة لبراند يتشاف.</p>
  <p class="sub en">A graphic designer who builds brand identities. I turn an idea into a brand people notice.</p>
  <div class="cta">
@@ -887,7 +935,7 @@ renderRt();
 // ===== v2 motion =====
 const hero=$('.hero'),h1=$('h1');
 h1.querySelectorAll('em,:scope').forEach(()=>{});
-function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();(/[\u0600-\u06FF]/.test(n.textContent)?[n.textContent]:[...n.textContent]).forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;f.appendChild(s)});n.replaceWith(f)}else split(n)})}
+function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();(/[\u0600-\u06FF]/.test(n.textContent)?[n.textContent]:[...n.textContent]).forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;f.appendChild(s)});n.replaceWith(f)}else if(!(n.nodeType===1&&n.hasAttribute('data-ns')))split(n)})}
 split(h1);h1.querySelectorAll('.ch').forEach((c,i)=>c.style.transitionDelay=(i*55)+'ms');
 const startHero=()=>{h1.classList.add('go');hero.classList.add('go')};
 setTimeout(startHero,2800);
@@ -1032,6 +1080,14 @@ function toggleMusic(e){if(e)e.stopPropagation();if(au.paused){au.play().then(()
 $('#snd').onclick=toggleMusic;$('#dpl').onclick=toggleMusic;$('#vyn').onclick=e=>{e.stopPropagation();const m=$('#mp');m.classList.toggle('open');clearTimeout(window._idt);if(m.classList.contains('open'))window._idt=setTimeout(()=>m.classList.remove('open'),9000)};document.addEventListener('click',e=>{if(!e.target.closest('#mp'))$('#mp').classList.remove('open')});const act=()=>{if(document.body.classList.contains('acted'))return;document.body.classList.add('acted')};['wheel','touchstart','pointerdown','keydown'].forEach(v=>addEventListener(v,act,{passive:true}));addEventListener('scroll',act,{passive:true});const fm=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';au.addEventListener('timeupdate',()=>{$('#vyn').style.setProperty('--p',(au.duration?au.currentTime/au.duration*100:0).toFixed(2));$('#dgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('#dcur').textContent=fm(au.currentTime);$('#ddur').textContent=fm(au.duration)});au.addEventListener('loadedmetadata',()=>{$('#ddur').textContent=fm(au.duration)});$('#dg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}e.stopPropagation()});$('#pbtn').onclick=toggleMusic;
 $('#vol').oninput=e=>{au.volume=+e.target.value};
 au.addEventListener('timeupdate',()=>{$('#pgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
+// v2.16 capsule player
+const caps=[...document.querySelectorAll('.cap')];
+function syncCaps(){const d=au.duration||0,p=d?au.currentTime/d*100:0,pl=!au.paused;caps.forEach(c=>{c.classList.toggle('live',pl);const b=c.querySelector('.cbar i');if(b)b.style.width=p.toFixed(1)+'%';const btn=c.querySelector('.cpl');if(btn)btn.classList.toggle('playing',pl)});const dp=document.querySelector('.dpp');if(dp)dp.classList.toggle('playing',pl)}
+document.querySelectorAll('.cpl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleMusic(e)}));
+['timeupdate','play','pause','loadedmetadata','ended'].forEach(v=>au.addEventListener(v,syncCaps));syncCaps();
+const dockIt=()=>{const f=document.getElementById('fold');document.body.classList.toggle('dock',!!(f&&f.classList.contains('on')))};
+new MutationObserver(dockIt).observe(document.getElementById('fold'),{attributes:true,attributeFilter:['class']});
+['wheel','touchstart','pointerdown','keydown','scroll'].forEach(v=>addEventListener(v,dockIt,{passive:true}));dockIt();
 // ---- cursor: small dot + ring, no sound, no trail
 if(false&&matchMedia('(pointer:fine)').matches){const c=$('#cur'),r=$('#ring');let x=-100,y=-100,rx=-100,ry=-100,on=false;
  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!on){on=true;rx=x;ry=y;document.body.classList.add('cur-on')}c.style.transform=`translate(${x}px,${y}px)`;
