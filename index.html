@@ -462,10 +462,10 @@ html[lang=ar] .spin{left:auto!important;right:3vw!important}
 
 /* v2.2 cube stage */
 #cube{position:relative;height:var(--ch,100vh);perspective:2600px;perspective-origin:50% 50%;overflow:hidden;background:#0d0d0d}
-#prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--ch,100vh)/-2)) rotateX(var(--ca,0deg));will-change:transform}
+#prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--cw,100vw)/-2)) rotateY(var(--ca,0deg));will-change:transform}
 #cube .cface{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0d0d0d}
-#cube .cfa{transform:translateZ(calc(var(--ch,100vh)/2))}
-#cube .cfb{transform:rotateX(90deg) translateZ(calc(var(--ch,100vh)/2))}
+#cube .cfa{transform:translateZ(calc(var(--cw,100vw)/2))}
+#cube .cfb{transform:rotateY(90deg) translateZ(calc(var(--cw,100vw)/2))}
 #cube .hwrap{height:100%}
 #cube .hero{min-height:0;height:100%}
 #cube #laptop{height:100%;min-height:0;padding-top:76px;padding-bottom:40px}
@@ -517,8 +517,42 @@ body.cur-hov #cur .pn{fill:var(--o)}
 body.cur-hov #cur svg{transform:rotate(-40deg) scale(1.12)}
 body.cur-on #ring,#ring{display:none!important}
 </style>
+<style>/* v2.6 */
+#disc{position:fixed!important;left:18px!important;bottom:18px!important;width:236px!important;height:auto!important;border-radius:16px!important;border:1px solid #ffffff22!important;background:#111c!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:9px 12px 9px 9px!important;display:flex!important;align-items:center;gap:11px;z-index:120!important;animation:none!important;box-shadow:0 10px 30px #000a!important;cursor:default!important;direction:ltr}
+#disc:before,#disc:after{display:none!important}
+#disc button{width:38px;height:38px;border-radius:50%;border:0;background:var(--o);display:grid;place-items:center;cursor:pointer;flex:none;padding:0;transition:transform .2s}
+#disc button:hover{transform:scale(1.08)}
+#disc button svg{width:16px;height:16px;fill:#141414}#disc button .pa{display:none}#disc.live button .pa{display:block}#disc.live button .pp{display:none}
+#disc .di{flex:1;min-width:0}
+#disc .dt{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f4f1ec;font-family:'Space Grotesk',sans-serif}
+#disc .dg{height:4px;border-radius:4px;background:#ffffff22;margin:7px 0 4px;cursor:pointer;overflow:hidden}
+#disc .dg i{display:block;height:100%;width:0;background:var(--o);border-radius:4px}
+#disc .dm{display:flex;justify-content:space-between;font-size:10.5px;color:#9a9791;font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+#disc.live{box-shadow:0 10px 30px #000a,0 0 0 1px var(--o)!important}
+.spin{left:auto!important;right:3vw!important;width:104px!important;height:104px!important;bottom:22px!important}
+html[lang=ar] .spin{right:3vw!important;left:auto!important}
+@media(max-width:700px){#disc{left:12px!important;bottom:12px!important;width:min(228px,64vw)!important}#zhint{bottom:74px}}
+/* laptop on brand backdrop */
+#laptop{position:relative;isolation:isolate;background:radial-gradient(55% 50% at 50% 58%,#ff6b3542,transparent 72%),radial-gradient(35% 35% at 12% 12%,#ff6b351f,transparent 70%),radial-gradient(40% 40% at 90% 90%,#ff6b3518,transparent 70%),#0b0b0b!important}
+#laptop:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff16 1px,transparent 1.5px);background-size:28px 28px;-webkit-mask-image:radial-gradient(70% 70% at 50% 55%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 55%,#000,transparent)}
+#laptop:after{content:'MOHAMED GEBRIL';position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:-1;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,10vw,150px);letter-spacing:.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #ff6b3540;pointer-events:none}
+.lap{width:min(50vw,520px)!important}
+@media(max-width:700px){.lap{width:min(80vw,340px)!important}}
+.lap:before{content:'';position:absolute;left:50%;top:48%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #ff6b3555;z-index:-1;pointer-events:none}
+.lap:after{content:'';position:absolute;left:50%;top:48%;width:112%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #ff6b3530;z-index:-1;pointer-events:none}
+/* screen lights up */
+@keyframes scrOn{0%{filter:brightness(3) saturate(.3)}100%{filter:none}}
+@keyframes scrFlash{0%{opacity:0}22%{opacity:.9}100%{opacity:0}}
+.lap.open .scr{animation:scrOn 1.5s .85s backwards;box-shadow:inset 0 0 0 1px #000,0 0 80px #ff6b3566}
+.scr:after{content:'';position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.lap.open .scr:after{animation:scrFlash 1.2s .85s both}
+.lap.lit .scr{box-shadow:0 0 150px 40px #ff6b35bb;filter:brightness(1.3);transition:filter .8s,box-shadow .8s}
+.mini{transition:opacity .7s .9s!important}
+#cube.done #prism{transform:none!important}#cube.done .cfb{transform:none!important}#cube.done .cfa{display:none}
+@keyframes scrFlash{0%{opacity:0}22%{opacity:.55}100%{opacity:0}}
+</style>
 </head>
-<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="none"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><button id="disc" aria-label="Music" title="Music"><span class="g"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span></button><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
+<body class="lock"><div id="prog"></div><div id="glow"></div><audio id="bgm" src="audio/lofi.mp3" loop preload="metadata"></audio><div id="cur"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 1L19 14L16.5 23H7.5L5 14Z" class="pn"/><circle cx="12" cy="12" r="1.7" class="ph2"/><path d="M12 1V10.3" class="ps"/></svg></div><div id="zhint"><span class="en">Scroll</span><span class="ar">اسحب لتحت</span><i></i></div><div id="disc" role="group" aria-label="Music"><button id="dpl" aria-label="Play"><svg class="pp" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div class="di"><div class="dt">Chill &amp; Relaxing Lofi</div><div class="dg" id="dg"><i id="dgi"></i></div><div class="dm"><span id="dcur">0:00</span><span id="ddur">5:13</span></div></div></div><div id="ring"></div><div id="intro"><img src="logo-white.png" alt=""><div class="nm" id="nm"></div><div class="bar"><i></i></div></div>
 
 <header>
  <a href="#top" class="brand"><img class="bp" src="avatar.jpg" alt="Mohamed Gebril"><span class="bn"><span class="en">Mohamed <b>Gebril</b></span><span class="ar">محمد <b>جبريل</b></span></span></a>
@@ -861,6 +895,7 @@ $('#fx2').onclick=closeFold;
 const lap=$('#lap');let lapOpen=false;
 function openLap(){if(lapOpen)return;lapOpen=true;lap.classList.add('open')}
 lap.onclick=()=>{if(!lapOpen){openLap();return}enterLap()};
+$('#laptop').addEventListener('click',e=>{if(e.target.closest('.lap')&&lapOpen&&!entering&&!lapDone)enterLap()});
 $('#lapbtn').onclick=e=>{e.stopPropagation();openFold()};
 $('#cue').onclick=()=>{zt=1;ct=1};
 $('#mini').innerHTML=D.slice(0,3).reverse().map(p=>`<i style="background-image:url(thumb/${p.cover}.jpg)"></i>`).join('');
@@ -876,7 +911,7 @@ document.onkeydown=e=>{if(e.key==='Escape'){if($('#lb').classList.contains('on')
 const au=$('#bgm');au.volume=.2;$('#vol').value=.2;
 function ui(on){$('#snd').classList.toggle('live',on);$('#disc').classList.toggle('live',on);$('#mplay').classList.toggle('on',on)}
 function toggleMusic(e){if(e)e.stopPropagation();if(au.paused){au.play().then(()=>ui(true)).catch(()=>ui(false))}else{au.pause();ui(false)}}
-$('#snd').onclick=toggleMusic;$('#disc').onclick=toggleMusic;$('#pbtn').onclick=toggleMusic;
+$('#snd').onclick=toggleMusic;$('#dpl').onclick=toggleMusic;const fm=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';au.addEventListener('timeupdate',()=>{$('#dgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';$('#dcur').textContent=fm(au.currentTime);$('#ddur').textContent=fm(au.duration)});au.addEventListener('loadedmetadata',()=>{$('#ddur').textContent=fm(au.duration)});$('#dg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration){au.currentTime=au.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))}e.stopPropagation()});$('#pbtn').onclick=toggleMusic;
 $('#vol').oninput=e=>{au.volume=+e.target.value};
 au.addEventListener('timeupdate',()=>{$('#pgi').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
 // ---- cursor: small dot + ring, no sound, no trail
@@ -891,21 +926,27 @@ function setOrigin(){hero.style.setProperty('--z',1);hero.style.setProperty('--t
 let zt=scrollY>8?1:0,zc=zt,ct=scrollY>8?1:0,cc=ct,cubeDone=false,cubeAt=0;
 const ease=x=>1-Math.pow(1-x,2.2),ease2=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.min(1,Math.max(0,x));
 const cube=$('#cube');
-function sizeCube(){const h=innerHeight;cube.style.setProperty('--ch',h+'px')}
+function sizeCube(){cube.style.setProperty('--ch',innerHeight+'px');cube.style.setProperty('--cw',cube.clientWidth+'px')}
 function applyZ(){const e=ease(cl(zc));hero.style.setProperty('--z',(1+(ZS()-1)*(1-e)).toFixed(4));hero.style.setProperty('--tx',(T0[0]*(1-e)).toFixed(1)+'px');hero.style.setProperty('--ty',(T0[1]*(1-e)).toFixed(1)+'px');const o=cl((zc-.55)/.4);hero.querySelectorAll('.spin,.cue').forEach(n=>n.style.opacity=o);$('#zhint').style.opacity=Math.max(0,1-zc*3)*(document.body.classList.contains('lock')?0:1);hero.style.setProperty('--bo',innerWidth<1000?cl((zc-.6)/.35).toFixed(3):1);hero.classList.toggle('zoomed',zc<.02)
- const c=ease2(cl(cc));$('#prism').style.setProperty('--ca',(-90*c).toFixed(2)+'deg');cube.style.setProperty('--sh',(Math.sin(c*Math.PI)*.55).toFixed(3));
+ const c=1-Math.pow(1-cl(cc),2.4);cube.classList.toggle('done',cc>=.999&&ct===1);$('#prism').style.setProperty('--ca',(-90*c).toFixed(2)+'deg');cube.style.setProperty('--sh',(Math.sin(c*Math.PI)*.55).toFixed(3));
  if(ct===1&&cc>.985&&!cubeDone){cubeDone=true;cubeAt=performance.now();document.querySelectorAll('#laptop .rv').forEach(n=>n.classList.add('in'));setTimeout(openLap,250)}
  if(ct===0&&cc<.5)cubeDone=false}
-(function zl(){zc+=(zt-zc)*.12;if(Math.abs(zt-zc)<.001)zc=zt;cc+=(ct-cc)*.09;if(Math.abs(ct-cc)<.0008)cc=ct;applyZ();requestAnimationFrame(zl)})();
+(function zl(){zc+=(zt-zc)*.11;if(Math.abs(zt-zc)<.001)zc=zt;cc+=(ct-cc)*.1;if(Math.abs(ct-cc)<.0008)cc=ct;applyZ();requestAnimationFrame(zl)})();
 const ovl=()=>document.body.classList.contains('lock');
-function step(d){ // d: -1..1 progress delta from a scroll gesture. returns true when it consumed the gesture
- if(ovl())return false;
- if(d>0){if(zt<1){zt=cl(zt+d*1.0);return true}if(scrollY<=2&&ct<1){ct=cl(ct+d*1.15);return true}if(scrollY<=2&&ct>=1&&!lapDone){if(!cubeDone||!lapOpen||entering||performance.now()-cubeAt<1100)return true;eacc+=d;if(eacc>.12){eacc=0;enterLap()}return true}return false}
- if(d<0){if(scrollY<=2&&ct>0){ct=cl(ct+d*1.15);return true}return false}
- return false}
-addEventListener('wheel',e=>{if(step(e.deltaY/700))e.preventDefault()},{passive:false});
-let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY;if(step((ty-y)/(innerHeight*.7)))e.preventDefault();ty=y},{passive:false});
+let lockTo=0,lastEv=0;
+function step(d){ // any small scroll runs the whole stage
+  if(ovl())return false;
+  const now=performance.now();const gap=now-lastEv;lastEv=now;if(gap<140&&d>0&&now<lockTo+400)return true;
+  if(d>0){
+    if(zt<1){if(now<lockTo)return true;if(d<.004)return true;zt=1;lockTo=now+900;return true}
+    if(scrollY<=2&&ct<1){if(now<lockTo)return true;if(d<.004)return true;ct=1;lockTo=now+1000;return true}
+    if(scrollY<=2&&ct>=1&&!lapDone){if(!cubeDone||!lapOpen||entering||now<lockTo||now-cubeAt<900)return true;if(d<.004)return true;lockTo=now+1400;enterLap();return true}
+    return false}
+  if(d<0){if(scrollY<=2&&ct>0&&!lapDone){if(now<lockTo)return true;if(d>-.004)return true;ct=0;cubeDone=false;lockTo=now+1000;return true}return false}
+  return false}
+addEventListener('wheel',e=>{if(step(e.deltaY/200))e.preventDefault()},{passive:false});
+let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;lastEv=0},{passive:true});
+addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY;if(step((ty-y)/(innerHeight*.7)*4))e.preventDefault();ty=y},{passive:false});
 addEventListener('keydown',e=>{if(ovl()||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(['ArrowDown','PageDown',' '].includes(e.key)){if(zt<1){e.preventDefault();zt=1}else if(scrollY<=2&&ct<1){e.preventDefault();ct=1}else if(scrollY<=2&&cubeDone&&lapOpen&&!lapDone){e.preventDefault();enterLap()}}else if(['ArrowUp','PageUp'].includes(e.key)&&scrollY<=2&&ct>0){e.preventDefault();ct=0}});
 addEventListener('scroll',()=>{if(scrollY>8&&zt<1)zt=1;if(scrollY>8&&ct<1)ct=1;if(scrollY>8)lapDone=true},{passive:true});
 hero.addEventListener('click',e=>{if(zc<.9){e.preventDefault();e.stopPropagation();zt=1;return}if(!e.target.closest('a,button,input,select,textarea,.btn')&&ct<1)ct=1},true);
