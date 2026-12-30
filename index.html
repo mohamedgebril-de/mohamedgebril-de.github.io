@@ -1366,5 +1366,31 @@ renderTabs();
 document.documentElement.dataset.v3='1';
 })();
 </script>
+<script>
+(function () {
+  const projectId = 'qasab';
+  const destination = 'https://www.behance.net/gallery/260693311/QASAB-Brand-Identity';
+  let active = false;
+  const addButton = function () {
+    const host = document.querySelector('#mb .cs');
+    if (!active || !host || host.querySelector('.qasab-behance')) return;
+    const link = document.createElement('a');
+    link.className = 'btn qasab-behance';
+    link.href = destination;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.innerHTML = '<span class="en">View the project on Behance</span><span class="ar">افتح مشروع قصب على بيهانس</span>';
+    host.appendChild(link);
+  };
+  const originalOpenProject = window.openProj;
+  window.openProj = function (project) {
+    active = !!project && project.id === projectId;
+    originalOpenProject(project);
+    addButton();
+  };
+  const container = document.getElementById('mb');
+  if (container) new MutationObserver(addButton).observe(container, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
